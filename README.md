@@ -1,5 +1,7 @@
 # HookFlow
 
+[English](README.md) · [Українська](README.uk.md)
+
 > High-throughput, resilient webhook delivery engine with **exponential backoff**, **HMAC-SHA256 signature verification**, dead-letter queue management, and asynchronous background workers built in **C# / .NET 8**.
 
 [![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?style=flat-square&logo=dotnet)](https://dotnet.microsoft.com)
