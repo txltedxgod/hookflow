@@ -1,17 +1,36 @@
-# HookFlow
+# hookflow
 
 [English](README.md) · [Українська](README.uk.md)
 
+[![CI](https://github.com/txltedxgod/hookflow/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/hookflow/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
+
 Сервіс підписок і доставки вебхуків на **C# / .NET 8**, **EF Core (SQLite)**, **BackgroundService** та підписом **HMAC-SHA256** (`X-HookFlow-Signature`).
+
+## Ключові особливості
+
+- **Чітка структура на C#** — основні компоненти зосереджені в `Dockerfile`.
+- **Автоматична перевірка** — локальні тести та GitHub Actions CI.
 
 ---
 
 ## Архітектура
 
-- **API (`src/HookFlow/Program.cs`)**: Ендпоїнти для керування підписками (`/api/subscriptions`), публікації подій (`POST /api/events/publish`), перегляду доставок (`/api/deliveries`) та статистики (`/api/stats`).
-- **Фоновий воркер**: Опитує чергу доставок і повторює невдалі спроби з експоненційною затримкою.
-- **Підпис (`SignatureService`)**: Підписує вихідні запити вебхуків за допомогою HMAC-SHA256.
-- **Сховище**: SQLite через Entity Framework Core (`./data` у Docker Compose).
+```mermaid
+flowchart LR
+    CLI[Клієнт / HTTP] --> API[FastAPI / Точка входу]
+    API --> SVC[Основна логіка та сховище]
+```
+
+## Структура проєкту
+
+```text
+Dockerfile
+HookFlow.sln
+docker-compose.yml
+src/ (HookFlow)
+tests/ (HookFlow.Tests)
+```
 
 ## Швидкий старт
 
@@ -26,15 +45,11 @@ dotnet run --project src/HookFlow
 docker compose up --build
 ```
 
-API працює на порту `5000`.
-
 ## Тестування
 
 ```bash
 dotnet test HookFlow.sln --verbosity normal
 ```
-
-Юніт-тести (`tests/HookFlow.Tests/SignatureServiceTests.cs`) перевіряють генерацію підписів `SignatureService`.
 
 ## Ліцензія
 

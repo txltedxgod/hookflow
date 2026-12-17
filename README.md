@@ -1,19 +1,38 @@
-# HookFlow
+# hookflow
 
 [English](README.md) · [Українська](README.uk.md)
 
+[![CI](https://github.com/txltedxgod/hookflow/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/hookflow/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
+
 Webhook subscription and delivery engine built with **C# / .NET 8**, **EF Core (SQLite)**, **BackgroundService**, and **HMAC-SHA256** payload signing (`X-HookFlow-Signature`).
+
+## Highlights
+
+- **Focused C# codebase** — structured around `Dockerfile`.
+- **Automated verification** — includes local checks and GitHub Actions CI.
 
 ---
 
 ## Architecture
 
-- **API (`src/HookFlow/Program.cs`)**: Endpoints for managing subscriptions (`/api/subscriptions`), publishing events (`POST /api/events/publish`), inspecting deliveries (`/api/deliveries`), and stats (`/api/stats`).
-- **Background Worker**: Polls pending deliveries and retries failed attempts with exponential backoff.
-- **Signing (`SignatureService`)**: Signs outbound webhook payloads using HMAC-SHA256.
-- **Storage**: SQLite via Entity Framework Core (`./data` in Docker Compose).
+```mermaid
+flowchart LR
+    CLI[Client / HTTP] --> API[FastAPI / App Entrypoint]
+    API --> SVC[Core Logic & Storage]
+```
 
-## Quick Start
+## Project layout
+
+```text
+Dockerfile
+HookFlow.sln
+docker-compose.yml
+src/ (HookFlow)
+tests/ (HookFlow.Tests)
+```
+
+## Quick start
 
 ```bash
 dotnet restore HookFlow.sln
@@ -26,15 +45,11 @@ dotnet run --project src/HookFlow
 docker compose up --build
 ```
 
-The API listens on port `5000` with Swagger UI available in development mode.
-
 ## Testing
 
 ```bash
 dotnet test HookFlow.sln --verbosity normal
 ```
-
-Unit tests (`tests/HookFlow.Tests/SignatureServiceTests.cs`) cover `SignatureService` HMAC-SHA256 generation.
 
 ## License
 
